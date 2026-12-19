@@ -1,89 +1,36 @@
-![NutriCare](docs/assets/banner.svg)
+<div align="center">
 
 # NutriCare
 
-**Explainable Multi-Task AI for Child Malnutrition Screening**
+### Explainable Multi-Task AI for Child Malnutrition Screening
 
-BSSE Final Year Project, Institute of Computing, Kohat University of Science & Technology.
-Mid-Term Defense: 22 December 2026.
+**BSSE Final Year Project · Institute of Computing, KUST**  
+*Mid-Term Defense: December 22, 2026*
 
-NutriCare is a mobile screening concept that estimates the risk of **stunting**, **wasting** and **underweight** in children under five, all at once. It uses relationship-aware Multi-Task Learning (MTL), explains each result with SHAP and LIME, and runs in an offline-first Flutter app that stores screening history locally in SQLite.
+![Flutter](https://img.shields.io/badge/Flutter-Frontend-02569B?logo=flutter&logoColor=white)
+![SQLite](https://img.shields.io/badge/Persistence-SQLite-003B57?logo=sqlite&logoColor=white)
+![Python](https://img.shields.io/badge/AI-Multi--Task%20Learning-3776AB?logo=python&logoColor=white)
+![XAI](https://img.shields.io/badge/Explainability-SHAP%20%2F%20LIME-0D9488)
+![Defense](https://img.shields.io/badge/Mid--Term-Dec%2022%2C%202026-D97706)
+
+</div>
+
+> **One-line pitch:** An offline-first Flutter screening app paired with relationship-aware Multi-Task Learning (MTL) and Explainable AI (SHAP / LIME) to jointly assess **stunting**, **wasting**, and **underweight** risk in children under five—without raw Z-score leakage.
 
 ---
 
-## Why one model for three conditions?
+## System Architecture
 
-The three conditions are related but not identical. A child can have one, two or all three. Training three separate models ignores that overlap. NutriCare trains one model where tasks that move together share features, and tasks that do not are kept apart by gates.
-
-![Relationship-aware MTL](docs/assets/mtl-gating.svg)
-
-## Core pillars
-
-**Relationship-aware MTL.** Positively correlated tasks share features. Weak or negative pairs are gated so they do not interfere with each other.
-
-**Explainable AI.** Each prediction comes with the factors behind it (maternal education, water source, sanitation, birth order, dietary diversity) using SHAP and LIME, so a health worker can see why a child was flagged.
-
-**Strict leakage guardrails.** Raw anthropometric Z-scores are left out of the features in both training and inference. The targets come from those Z-scores, so using them would be cheating.
-
-![Leakage guardrail](docs/assets/leakage-guardrail.svg)
-
-## How the app works
-
-![Screening flow](docs/assets/architecture.svg)
-
-Dashed boxes are parts that are still being built or wired.
-
-## Datasets
-
-![Datasets](docs/assets/datasets.svg)
-
-| Dataset | Role |
-|---|---|
-| PDHS 2017-18 | Baseline |
-| MICS 2019 | Retraining / adaptation |
-| NNS 2018 | Validation |
-
-Raw datasets and model weights are kept out of Git.
-
-## Where we are (December 2026)
-
-![Mid-term status](docs/assets/progress.svg)
-
-| Area | Status | Notes |
-|---|---|---|
-| Flutter UI (`nutricare/`) | In progress | Core screens and layout pushed on a feature branch |
-| SQLite persistence (`sqflite`) | Pending / wiring | Local screening history and persistence across restarts |
-| MTL + XAI inference hookup | Pending | Baseline / exported model integration and live demo check |
-| Mid-term report and slides | In progress | Hard copy (max 18% similarity, supervisor-signed) plus PDF and PPTX |
-
-## Repository layout
-
-```
-nutricare/   Flutter app (lib/main.dart, pubspec.yaml, platform folders)
-ml/          Preprocessing, leakage checks, baseline and MTL experiments (planned / in progress)
-docs/        Diagrams, mid-term report and slides references (planned / in progress)
-```
-
-## Run the app locally
-
-```bash
-cd nutricare
-flutter pub get
-flutter run
-```
-
-You need the Flutter SDK and a connected device or emulator. `flutter doctor` will tell you if something is missing.
-
-## Team
-
-BSSE 7th Semester, KUST
-
-| Reg No | Name | Email |
-|---|---|---|
-| SE120232046 | Mujahid Hussain | mujahidhussainhm1234@gmail.com |
-| SE120232041 | Muhammad Talha | muhammad885talha@gmail.com |
-| SE120232029 | Muhammad Abdullah Haroon | soulabdullah2@gmail.com |
-
-## Note
-
-NutriCare is an academic prototype for screening research. It is not a diagnostic tool and does not replace assessment by a health professional.
+```text
++-------------------------------------------------------------------+
+|                     Flutter App (nutricare/)                      |
+|   Child Screening Form  --->  Local History (sqflite)  --->  UI   |
++---------------------------------+---------------------------------+
+                                  |
+                         Inference / API Hook
+                                  v
++-------------------------------------------------------------------+
+|                Multi-Task AI & XAI Layer (ml/)                    |
+|   Shared + Task-Gated Heads: Stunting | Wasting | Underweight    |
+|   Factor Attribution: SHAP / LIME (leakage-guarded features)      |
++-------------------------------------------------------------------+
