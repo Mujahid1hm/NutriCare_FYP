@@ -15,22 +15,4 @@
 
 </div>
 
-> **One-line pitch:** An offline-first Flutter screening app paired with relationship-aware Multi-Task Learning (MTL) and Explainable AI (SHAP / LIME) to jointly assess **stunting**, **wasting**, and **underweight** risk in children under five—without raw Z-score leakage.
 
----
-
-## System Architecture
-
-```text
-+-------------------------------------------------------------------+
-|                     Flutter App (nutricare/)                      |
-|   Child Screening Form  --->  Local History (sqflite)  --->  UI   |
-+---------------------------------+---------------------------------+
-                                  |
-                         Inference / API Hook
-                                  v
-+-------------------------------------------------------------------+
-|                Multi-Task AI & XAI Layer (ml/)                    |
-|   Shared + Task-Gated Heads: Stunting | Wasting | Underweight    |
-|   Factor Attribution: SHAP / LIME (leakage-guarded features)      |
-+-------------------------------------------------------------------+
